@@ -70,17 +70,32 @@ stylesheets:
 <section class="wikis" id="wiki">
   <h2 class="wikis__title">Wiki's</h2>
 
-  <div class="wikis__filters">
-    <button class="wikis__filter__button button button--primary selected" data-filter="all">All</button>
+  {% comment %}
+    No JS: every tag gets a radio button and, in the same loop, a CSS rule that hides
+    the cards without that tag while it is chosen. Eleventy collects the css blocks
+    into a separate stylesheet (linked in base.liquid), so new tags work automatically.
+  {% endcomment %}
+  <fieldset class="wikis__filters" aria-label="Filter by topic">
+    <label class="wikis__filter button button--primary">
+      <input class="wikis__filter-input" type="radio" name="wiki-filter" value="all" checked> All
+    </label>
 
     {% for tag in collections.wikiTags %}
-    <button class="wikis__filter__button button button--primary" data-filter="{{ tag }}">{{ tag }}</button>
+    {% assign slug = tag | slugify %}
+    <label class="wikis__filter button button--primary">
+      <input class="wikis__filter-input" type="radio" name="wiki-filter" value="{{ slug }}"> {{ tag }}
+    </label>
+    {% css %}
+    .wikis:has(.wikis__filter-input[value="{{ slug }}"]:checked) .wikis__list__item:not([data-tags~="{{ slug }}"]) {
+      display: none;
+    }
+    {% endcss %}
     {% endfor %}
-  </div>
+  </fieldset>
 
   <ul class="wikis__list">
     {% for post in collections.wiki %}
-    <li class="wikis__list__item{% if post.data.image %} wikis__list__item--with-image{% endif %}"data-tags="{{ post.data.tags | join: ',' }}"
+    <li class="wikis__list__item{% if post.data.image %} wikis__list__item--with-image{% endif %}" data-tags="{% for tag in post.data.tags %}{{ tag | slugify }} {% endfor %}"
       {% if post.data.image%}style="--wiki-image: url('{{ post.data.image }}');" {% endif %}>
       <h3>{{ post.data.title }}</h3>
       <p>{{ post.data.summary | truncate: 120 }}</p>
@@ -89,45 +104,3 @@ stylesheets:
     {% endfor %}
   </ul>
 </section>
-
-<script>
-  // Consider: Replacing the js with a has:(selected) selector in CSS.
-  // JS should stay as backup if selected is not present since its not baseline yet. (No support in safari and firefox yet)
-
-  document.addEventListener("DOMContentLoaded", () => {
-    const filterButtons = document.querySelectorAll('.wikis__filter__button');
-    const blogPosts = document.querySelectorAll('.wikis__list__item');
-
-    filterButtons.forEach(button => {
-      button.addEventListener('click', (event) => {
-
-        event.preventDefault();
-
-        const selectedFilter = button.getAttribute('data-filter');
-
-        filterButtons.forEach(btn => btn.classList.remove('selected'));
-        button.classList.add('selected');
-
-        blogPosts.forEach(post => {
-
-          const postTags = post.getAttribute('data-tags').split(',');
-          const matches = selectedFilter === 'all' || postTags.includes(selectedFilter);
-
-          if (matches) {
-            post.classList.remove('wikis__list__item--hidden');
-            post.classList.remove('wikis__list__item--fade-in');
-            void post.offsetWidth;
-            post.classList.add('wikis__list__item--fade-in');
-            post.addEventListener('animationend', () => {
-              post.classList.remove('wikis__list__item--fade-in');
-            }, { once: true });
-          } else {
-            post.classList.remove('wikis__list__item--fade-in');
-            post.classList.add('wikis__list__item--hidden');
-          }
-        });
-
-      });
-    });
-  });
-</script>

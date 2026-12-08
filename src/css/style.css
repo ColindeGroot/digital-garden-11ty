@@ -180,7 +180,8 @@ section {
 .button--primary {
   border-color: var(--color-ink);
 
-  &.selected,
+  /* :has(:checked) = a label-button around a chosen radio (wiki filter) */
+  &:has(:checked),
   &:focus,
   &:hover {
     background: var(--background-primary);

@@ -14,7 +14,8 @@ import { createRequire } from "module";
 // });
 
 export default function (eleventyConfig) {
-  eleventyConfig.addBundle("css");
+  // {% css %}: CSS written in a template is collected per page into /bundle/<hash>.css
+  eleventyConfig.addBundle("css", { toFileDirectory: "bundle" });
   // syntax plugin for code block styling (```<language> in markdown)
   eleventyConfig.addPlugin(syntaxHighlight, {
     init: ({ Prism }) => {

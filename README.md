@@ -104,7 +104,7 @@ Custom collections/filters in `eleventy.config.js`:
 - `filterByTag` filter: returns only items containing a specific tag
 - `wikiTags` collection: extracts unique tags from all wiki items (excluding the base `wiki` tag)
 
-Those tags are used on the homepage to generate filter buttons dynamically. A small script in `src/index.liquid` toggles visible wiki cards based on selected tag.
+Those tags are used on the homepage to generate filter buttons dynamically. The filter needs no JavaScript: the buttons are radio buttons, and the same loop writes a CSS rule per tag (in a `{% css %}` block) that uses `:has()` to hide the cards without the chosen tag. Eleventy's CSS bundle collects those rules into a separate stylesheet, linked in `base.liquid`, so a new tag gets a working filter button automatically.
 
 ## Syntax Highlighting
 

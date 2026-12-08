@@ -206,7 +206,30 @@
   display: flex;
   flex-flow: row wrap;
   gap: 1em;
-  margin-bottom: 1em;
+  margin: 0 0 1em;
+
+  /* undo the browser's fieldset styles */
+  padding: 0;
+  border: 0;
+  min-inline-size: 0;
+}
+
+/* the label is the visible button; the radio inside it stays focusable */
+.wikis__filter {
+  position: relative;
+
+  &:has(:focus-visible) {
+    outline: 3px solid var(--yellow-primary);
+    outline-offset: 2px;
+  }
+}
+
+.wikis__filter-input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  margin: 0;
 }
 
 .wikis__list {
@@ -231,6 +254,8 @@
   border: 3px solid var(--color-ink);
   border-radius: var(--border-radius-main);
   box-shadow: var(--box-shadow-cards);
+  /* plays on page load and whenever a filter shows the card again */
+  animation: fade-in 0.5s ease-in-out;
 
   @supports (display: grid-lanes) {
     display: grid;
@@ -246,15 +271,6 @@
       margin: 0;
     }
   }
-}
-
-.wikis__list__item--fade-in {
-  animation: fade-in 0.5s ease-in-out;
-}
-
-.wikis__list__item--hidden {
-  /* important to overwrite the supported grid lanes display */
-  display: none !important;
 }
 
 .wikis__list__item--with-image {
