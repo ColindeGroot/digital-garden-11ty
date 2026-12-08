@@ -147,3 +147,8 @@ vite.config.ts.timestamp-*
 # git related files
 .git/
 .gitmodules
+
+# Claude Code: local worktrees and personal files (the shared .claude/settings.json stays in git)
+.claude/worktrees/
+.claude/settings.local.json
+CLAUDE.local.md
