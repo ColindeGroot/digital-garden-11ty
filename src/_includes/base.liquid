@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="{{ lang | default: 'nl' }}">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% if title %}{{ title }} · {% endif %}{{ meta.siteName }}</title>
+  <meta name="description" content="{{ summary | default: description | default: meta.siteDescription }}">
+  <link rel="stylesheet" href="/css/style.css">
+  {% for sheet in stylesheets %}
+  <link rel="stylesheet" href="{{ sheet }}">
+  {% endfor %}
+</head>
+
+<body>
+  {% render "header.liquid" %}
+
+  <main>
+    {{ content | raw }}
+  </main>
+</body>
+
+</html>

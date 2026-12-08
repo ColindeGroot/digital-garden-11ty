@@ -1,28 +1,7 @@
-<!DOCTYPE html>
-<html lang="nl">
-
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>{{ title | default: "Mijn Wiki Pagina" }}</title>
-  <link rel="stylesheet" href="/css/style.css">
-  <link rel="stylesheet" href="/css/wiki.css">
-  <link rel="preload" href="https://cdn.jsdelivr.net/npm/prism-themes@1.9.0/themes/prism-vsc-dark-plus.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/prism-themes@1.9.0/themes/prism-vsc-dark-plus.css">
-  </noscript>
-</head>
-
-<body>
-
-  <nav>
-    <a href="/">← Terug naar Home</a>
-  </nav>
-
-  <main>
-    {{ content | raw }}
-  </main>
-
-</body>
-
-</html>
+---
+layout: base.liquid
+stylesheets:
+  - /css/wiki.css
+  - https://cdn.jsdelivr.net/npm/prism-themes@1.9.0/themes/prism-vsc-dark-plus.css
+---
+{{ content | raw }}
