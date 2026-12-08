@@ -188,6 +188,7 @@ The workflow in `.github/workflows/static.yml` builds the site with `npm ci` and
 Names follow the [FDND conventions](https://docs.fdnd.nl/conventies.html):
 
 - Work happens on a branch from `dev`. Pull requests go to `dev`; `dev` goes to `main` later. Only a hotfix or an emergency repair goes to `main` directly.
+- A change to documentation only can go directly to `dev` as one commit, without a pull request.
 - Branch names: `<type>/<description>` with the issue number, for example `feat/issue-7-new-homepage`. AI agents use their own prefix, for example `claude/issue-6-agentic-ready`.
 - Commit messages and pull request titles: [Conventional Commits](https://www.conventionalcommits.org/), `type(scope): description #issue`, for example `feat(blog): create a filter #2`.
 - Issue titles use the same form, without the issue number.

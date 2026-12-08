@@ -24,6 +24,7 @@ Rules for AI agents in this repository. Read `README.md` for the project structu
 The names below follow the FDND conventions: https://docs.fdnd.nl/conventies.html
 
 - Make a branch from `dev`. Pull requests go to `dev`. Pull requests go to `main` only for a hotfix or an emergency repair. A push to `main` deploys the site.
+- A change to documentation only (for example `README.md`, `AGENTS.md` or `conventions.md`) can go directly to `dev` as one commit, without a pull request. Ask the user first.
 - Branch names use Conventional Branch: `<type>/<description>`, in lowercase English with hyphens. Types: `feat/`, `fix/`, `hotfix/`, `release/`, `chore/`. Add the issue number as `issue-123`, for example `feat/issue-7-new-homepage`.
 - An AI agent starts its branch name with its own prefix: `claude/`, `copilot/`, `cursor/` or `codex/`, and `ai/` for other agents. For example `claude/issue-6-agentic-ready`.
 - Commit messages and pull request titles use Conventional Commits: `type(scope): description #issue`. The scope is optional. Add the issue number when there is an issue.
