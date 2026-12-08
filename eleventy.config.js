@@ -49,6 +49,8 @@ export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy({
     "node_modules/@fontsource-variable/inter/files/inter-latin-opsz-normal.woff2":
       "assets/fonts/inter.woff2",
+    "node_modules/@fontsource-variable/inter/files/inter-latin-opsz-italic.woff2":
+      "assets/fonts/inter-italic.woff2",
     "node_modules/prism-themes/themes/prism-vsc-dark-plus.css": "css/prism.css",
   });
 
