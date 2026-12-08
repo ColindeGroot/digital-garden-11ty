@@ -5,8 +5,13 @@
   font-display: swap;
 }
 
-@view-transistion {
-  navigation: auto;
+/* Motion is opt-in: every animation, transition and smooth scroll sits inside
+   @media (prefers-reduced-motion: no-preference), next to the rule it belongs to.
+   Visitors who ask for less motion never get it, so no reset or !important is needed. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
 }
 
 @keyframes jiggle {
@@ -25,11 +30,9 @@
   }
 }
 
-@media screen and (prefers-reduced-motion: reduce) {
-  * {
-    animation-duration: 0.001ms;
-    animation-iteration-count: 1;
-    transition-duration: 0.001ms;
+html {
+  @media (prefers-reduced-motion: no-preference) {
+    scroll-behavior: smooth;
   }
 }
 
@@ -43,8 +46,6 @@ body {
 
   --font-family: "Inter", sans-serif;
   font-optical-sizing: auto;
-
-  scroll-behavior: smooth;
 
   /*Font-sizes */
   --font-size-xs: 0.7rem;
@@ -143,9 +144,6 @@ dl {
   list-style: none;
   margin: 0;
   padding: 0;
-
-  li {
-  }
 }
 
 section {
@@ -169,11 +167,13 @@ section {
   background-color: var(--background-dark);
   color: var(--text-secondary);
 
-  transition: all 0.2s ease-in-out;
+  @media (prefers-reduced-motion: no-preference) {
+    transition: all 0.2s ease-in-out;
 
-  &:hover {
-    animation: jiggle ease-in-out;
-    animation-duration: 0.5s;
+    &:hover {
+      animation: jiggle ease-in-out;
+      animation-duration: 0.5s;
+    }
   }
 }
 
@@ -303,10 +303,13 @@ section {
   height: 2px;
   background-color: var(--background-primary);
   border-radius: 2px;
-  transition:
-    transform 0.3s ease,
-    opacity 0.2s ease;
   transform-origin: center;
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition:
+      transform 0.3s ease,
+      opacity 0.2s ease;
+  }
   .navigation:has(.navigation__menu:popover-open) &:nth-child(1) {
     transform: translateY(7px) rotate(45deg);
   }
