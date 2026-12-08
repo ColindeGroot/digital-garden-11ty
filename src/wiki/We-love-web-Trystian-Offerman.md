@@ -2,6 +2,7 @@
 title: We-love-web Decathlon
 summary: With Trystian Offerman from Decathlon, about working with styleguides, design systems, and components.
 tags: we-love-web
+lang: en
 ---
 
 # We ♥ Web – 21st of November

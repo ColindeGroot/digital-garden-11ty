@@ -2,6 +2,7 @@
 title: Directus filters
 summary: A dive into the many possibility's with directus filtering
 tags: ["Directus"]
+lang: en
 ---
 
 # Directus Filtering

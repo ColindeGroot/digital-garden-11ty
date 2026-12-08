@@ -2,6 +2,7 @@
 title: Pagination in SvelteKit
 summary: Using Directus querries to improve performance
 tags: ["Directus", "SvelteKit"]
+lang: en
 ---
 
 # Milledoni - 1800 products

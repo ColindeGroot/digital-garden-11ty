@@ -40,6 +40,9 @@ bower_components
 # Compiled binary addons (https://nodejs.org/api/addons.html)
 build/Release
 
+# Eleventy build output: built by the GitHub Pages workflow, not committed
+_site/
+
 # Dependency directories
 node_modules/
 jspm_packages/
