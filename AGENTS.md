@@ -21,10 +21,18 @@ Rules for AI agents in this repository. Read `README.md` for the project structu
 
 ## Git, pull requests and issues
 
+The names below follow the FDND conventions: https://docs.fdnd.nl/conventies.html
+
 - Make a branch from `dev`. Pull requests go to `dev`. Pull requests go to `main` only for a hotfix or an emergency repair. A push to `main` deploys the site.
+- Branch names use Conventional Branch: `<type>/<description>`, in lowercase English with hyphens. Types: `feat/`, `fix/`, `hotfix/`, `release/`, `chore/`. Add the issue number as `issue-123`, for example `feat/issue-7-new-homepage`.
+- An AI agent starts its branch name with its own prefix: `claude/`, `copilot/`, `cursor/` or `codex/`, and `ai/` for other agents. For example `claude/issue-6-agentic-ready`.
+- Commit messages and pull request titles use Conventional Commits: `type(scope): description #issue`. The scope is optional. Add the issue number when there is an issue.
+  - Types: `feat`, `fix`, `build`, `chore`, `ci`, `docs`, `perf`, `refactor`, `style`, `test`.
+  - Use `feat` for a new feature, also a visual one. Use `fix` for a bug, also a layout or style problem. Use `style` only for code formatting (tabs, empty lines).
+  - The description tells what changes in the behaviour. Write it in the imperative: "create", not "created".
+- Issue titles use the same form, without the issue number. For example `feat(blog): create a filter`.
 - Keep pull requests small: one subject in each pull request.
 - Write pull requests, issues, commit messages and code comments in English. Use ASD-STE100 (Simplified Technical English): short sentences, active voice, one meaning for each word.
-- A commit message tells what changes in the behaviour.
 - A pull request uses `.github/pull_request_template.md`: the issue, the solution and the proof. Add screenshots for visual changes.
 - An issue gives the problem, then the criteria as a checklist.
 - Do not commit `_site/`. CI builds it. Do not edit files in `_site/`.
