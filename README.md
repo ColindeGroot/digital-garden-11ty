@@ -112,7 +112,7 @@ Code blocks in markdown are highlighted via Eleventy syntax highlight plugin.
 
 - Plugin: `@11ty/eleventy-plugin-syntaxhighlight`
 - Extra language support: `prism-svelte`
-- Theme CSS loaded in the wiki layout from `prism-themes` CDN
+- Theme CSS: `prism-themes`, copied from `node_modules` to `/css/prism.css` at build time
 
 Important convention for authors:
 
@@ -140,6 +140,7 @@ The codebase also uses nested selectors in source CSS (for example `&__item`, `&
 - Responsive navigation menu with an accessible toggle (`aria-expanded`)
 - API fallback behavior in `src/_data/github.js`: returns `[]` on errors/rate limit
 - Passthrough copy for static assets (`src/assets`)
+- Self-hosted third-party assets: the Inter font (`@fontsource-variable/inter`) and the Prism theme are copied from `node_modules`, so visitors make no requests to Google Fonts or a CDN
 - Optional local wiki sync before dev/build via `npm run update-wiki`
 
 ## Getting Started

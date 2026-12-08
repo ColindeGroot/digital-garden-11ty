@@ -45,6 +45,13 @@ export default function (eleventyConfig) {
   eleventyConfig.setLibrary("md", md);
 
   eleventyConfig.addPassthroughCopy("src/assets");
+  // self-hosted third-party assets, no requests to Google or a CDN:
+  // Inter (variable: weight + optical size) and the Prism code theme
+  eleventyConfig.addPassthroughCopy({
+    "node_modules/@fontsource-variable/inter/files/inter-latin-opsz-normal.woff2":
+      "assets/fonts/inter.woff2",
+    "node_modules/prism-themes/themes/prism-vsc-dark-plus.css": "css/prism.css",
+  });
 
   // postcss setup
   eleventyConfig.addTemplateFormats("css");
