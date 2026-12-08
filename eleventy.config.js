@@ -2,9 +2,6 @@ import markdownIt from "markdown-it";
 // import markdownItWikilinksPlugin from "markdown-it-wikilinks";
 import syntaxHighlight from "@11ty/eleventy-plugin-syntaxhighlight";
 import { createRequire } from "module";
-import postcss from "postcss";
-import postcssNested from "postcss-nested";
-import autoprefixer from "autoprefixer";
 
 // markdown-it plugin converts [[Wiki Links]] to <a href="/wiki/wiki-links/">Wiki Links</a>
 // const markdownItWikilinks = markdownItWikilinksPlugin({
@@ -45,25 +42,14 @@ export default function (eleventyConfig) {
   eleventyConfig.setLibrary("md", md);
 
   eleventyConfig.addPassthroughCopy("src/assets");
+  // plain CSS with native nesting: copied as-is, no build step
+  eleventyConfig.addPassthroughCopy("src/css");
   // self-hosted third-party assets, no requests to Google or a CDN:
   // Inter (variable: weight + optical size) and the Prism code theme
   eleventyConfig.addPassthroughCopy({
     "node_modules/@fontsource-variable/inter/files/inter-latin-opsz-normal.woff2":
       "assets/fonts/inter.woff2",
     "node_modules/prism-themes/themes/prism-vsc-dark-plus.css": "css/prism.css",
-  });
-
-  // postcss setup
-  eleventyConfig.addTemplateFormats("css");
-  eleventyConfig.addExtension("css", {
-    outputFileExtension: "css",
-    compile: async function (inputContent, inputPath) {
-      const result = await postcss([postcssNested, autoprefixer]).process(
-        inputContent,
-        { from: inputPath },
-      );
-      return async () => result.css;
-    },
   });
 
   eleventyConfig.addFilter("filterByTag", function (collection, tag) {

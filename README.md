@@ -1,6 +1,6 @@
 # 11ty Garden
 
-Digital Garden built with Eleventy (11ty), Liquid templates, Markdown wiki posts, and PostCSS using nested CSS and BEM naming.
+Digital Garden built with Eleventy (11ty), Liquid templates, Markdown wiki posts, and plain CSS with native nesting and BEM naming.
 
 ## In this project
 
@@ -9,7 +9,7 @@ This project is a personal Digital Garden / blog site containing the following:
 - The homepage shows a profile section, GitHub repositories, and filterable wiki cards.
 - Wiki posts are written in Markdown and converted to HTML by Eleventy plugins.
 - Shared layouts/components are built with Liquid templates.
-- Styling uses a BEM-inspired class architecture and PostCSS features.
+- Styling uses a BEM-inspired class architecture in plain CSS, without a build step.
 
 ## Tech Stack
 
@@ -19,7 +19,7 @@ This project is a personal Digital Garden / blog site containing the following:
 - Markdown engine / converter: `markdown-it`
 - Markdown wiki links: `markdown-it-wikilinks`
 - Syntax highlighting: `@11ty/eleventy-plugin-syntaxhighlight` + `prism-svelte`
-- CSS: PostCSS + `postcss-nested` + `autoprefixer`
+- CSS: plain CSS with native nesting, copied as-is (no PostCSS)
 - Data source: GitHub REST API via Eleventy data file (`src/_data/github.js`)
 - Environment variables: `dotenv`
 
@@ -118,7 +118,7 @@ Important convention for authors:
 
 - Use lowercase language identifiers in fenced code blocks (examples: `css`, `js`, `svelte`).
 
-## CSS Architecture (BEM + PostCSS)
+## CSS Architecture (BEM)
 
 The CSS follows a BEM-style naming strategy described in `conventions.md`:
 
@@ -126,12 +126,8 @@ The CSS follows a BEM-style naming strategy described in `conventions.md`:
 - Element example: `.navigation__item`
 - Modifier example: `.button--primary`
 
-The codebase also uses nested selectors in source CSS (for example `&__item`, `&--hidden`). These are compiled by PostCSS before output.
+Every block, element and modifier is written out as its own class (`.navigation__item`, not `&__item`), so each class can be found with a search. Native CSS nesting (Baseline since December 2023) is used for states, pseudo-elements, context and media queries, for example `&:hover`, `&::before`, `.navigation--open &` and a nested `@media`. Native nesting cannot glue selector text together, so `&__item` does not work without a preprocessor.
 
-### PostCSS techniques used
-
-- `postcss-nested`: enables readable nested CSS structure
-- `autoprefixer`: automatically adds vendor prefixes where needed
 - CSS custom properties: design tokens for spacing, colors, type scale, borders, shadows
 
 ## Other Techniques Used
@@ -188,5 +184,4 @@ From `conventions.md`:
 
 ## Notes
 
-- `cssnano` is present in dependencies but not currently active in the PostCSS pipeline.
 - `blogs.css` currently exists but is empty and can be used for future page-specific styles.
