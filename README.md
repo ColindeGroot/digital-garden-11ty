@@ -17,7 +17,6 @@ This project is a personal Digital Garden / blog site containing the following:
 - Templating: Liquid (`.liquid`)
 - Content format: Markdown (`.md`)
 - Markdown engine / converter: `markdown-it`
-- Markdown wiki links: `markdown-it-wikilinks`
 - Syntax highlighting: `@11ty/eleventy-plugin-syntaxhighlight` + `prism-svelte`
 - CSS: plain CSS with native nesting, copied as-is (no PostCSS)
 - Data source: GitHub REST API via Eleventy data file (`src/_data/github.js`)
@@ -62,21 +61,6 @@ The markdown engine is then registered through:
 ```js
 eleventyConfig.setLibrary("md", md);
 ```
-
-### Wiki Link Plugin (`markdown-it-wikilinks`)
-
-The project also supports wiki-style links (for example `[[My Page]]`). The plugin transforms those into absolute wiki URLs.
-
-Configured behavior:
-
-- Base wiki route: `/wiki/`
-- Absolute links enabled
-- Trailing slash added
-- Page name normalization: trim -> lowercase -> spaces replaced by dashes
-
-Example idea:
-
-- `[[CSS Scroll Buttons]]` becomes `/wiki/css-scroll-buttons/`
 
 ## Templates and Layout Strategy
 

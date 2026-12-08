@@ -1,17 +1,6 @@
 import markdownIt from "markdown-it";
-// import markdownItWikilinksPlugin from "markdown-it-wikilinks";
 import syntaxHighlight from "@11ty/eleventy-plugin-syntaxhighlight";
 import { createRequire } from "module";
-
-// markdown-it plugin converts [[Wiki Links]] to <a href="/wiki/wiki-links/">Wiki Links</a>
-// const markdownItWikilinks = markdownItWikilinksPlugin({
-//   baseURL: "/wiki/",
-//   makeAllLinksAbsolute: true,
-//   uriSuffix: "/",
-//   postProcessPageName: (pageName) => {
-//     return pageName.trim().toLowerCase().replace(/\s+/g, "-");
-//   },
-// });
 
 export default function (eleventyConfig) {
   // {% css %}: CSS written in a template is collected per page into /bundle/<hash>.css
