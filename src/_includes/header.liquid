@@ -1,21 +1,13 @@
 <nav class="navigation">
     <a class="navigation__name" href="/">Colin de Groot</a>
-    <button class="navigation__toggle" aria-label="Toggle navigation" aria-expanded="false">
+    <button class="navigation__toggle" popovertarget="navigation-menu" aria-label="Menu">
         <span class="navigation__toggle-bar"></span>
         <span class="navigation__toggle-bar"></span>
         <span class="navigation__toggle-bar"></span>
     </button>
-    <ul class="navigation__menu">
+    <ul class="navigation__menu" id="navigation-menu" popover>
         <li class="navigation__item"><a class="navigation__link" href="/#about">About</a></li>
         <li class="navigation__item"><a class="navigation__link" href="/#projects">Projects</a></li>
         <li class="navigation__item"><a class="navigation__link" href="/#wiki">Wiki's</a></li>
     </ul>
 </nav>
-
-<script>
-    document.querySelector('.navigation__toggle').addEventListener('click', function () {
-        const expanded = this.getAttribute('aria-expanded') === 'true';
-        this.setAttribute('aria-expanded', String(!expanded));
-        this.closest('.navigation').classList.toggle('navigation--open');
-    });
-</script>

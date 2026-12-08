@@ -11,6 +11,8 @@
   {% for sheet in stylesheets %}
   <link rel="stylesheet" href="{{ sheet }}">
   {% endfor %}
+  {%- comment %} CSS from css blocks in a page (e.g. the wiki filter); Eleventy removes this tag when a page has none {% endcomment %}
+  <link rel="stylesheet" href="{% getBundleFileUrl "css" %}">
 </head>
 
 <body>

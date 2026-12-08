@@ -17,7 +17,6 @@ This project is a personal Digital Garden / blog site containing the following:
 - Templating: Liquid (`.liquid`)
 - Content format: Markdown (`.md`)
 - Markdown engine / converter: `markdown-it`
-- Markdown wiki links: `markdown-it-wikilinks`
 - Syntax highlighting: `@11ty/eleventy-plugin-syntaxhighlight` + `prism-svelte`
 - CSS: plain CSS with native nesting, copied as-is (no PostCSS)
 - Data source: GitHub REST API via Eleventy data file (`src/_data/github.js`)
@@ -63,21 +62,6 @@ The markdown engine is then registered through:
 eleventyConfig.setLibrary("md", md);
 ```
 
-### Wiki Link Plugin (`markdown-it-wikilinks`)
-
-The project also supports wiki-style links (for example `[[My Page]]`). The plugin transforms those into absolute wiki URLs.
-
-Configured behavior:
-
-- Base wiki route: `/wiki/`
-- Absolute links enabled
-- Trailing slash added
-- Page name normalization: trim -> lowercase -> spaces replaced by dashes
-
-Example idea:
-
-- `[[CSS Scroll Buttons]]` becomes `/wiki/css-scroll-buttons/`
-
 ## Templates and Layout Strategy
 
 The project combines full-page templates and shared partials:
@@ -104,7 +88,7 @@ Custom collections/filters in `eleventy.config.js`:
 - `filterByTag` filter: returns only items containing a specific tag
 - `wikiTags` collection: extracts unique tags from all wiki items (excluding the base `wiki` tag)
 
-Those tags are used on the homepage to generate filter buttons dynamically. A small script in `src/index.liquid` toggles visible wiki cards based on selected tag.
+Those tags are used on the homepage to generate filter buttons dynamically. The filter needs no JavaScript: the buttons are radio buttons, and the same loop writes a CSS rule per tag (in a `{% css %}` block) that uses `:has()` to hide the cards without the chosen tag. Eleventy's CSS bundle collects those rules into a separate stylesheet, linked in `base.liquid`, so a new tag gets a working filter button automatically.
 
 ## Syntax Highlighting
 
@@ -133,7 +117,7 @@ Every block, element and modifier is written out as its own class (`.navigation_
 ## Other Techniques Used
 
 - Progressive enhancement with `@supports` for experimental CSS features
-- Responsive navigation menu with an accessible toggle (`aria-expanded`)
+- Responsive navigation menu without JavaScript: on mobile the link list is a popover opened by a button (`popovertarget`), positioned under the bar with anchor positioning
 - API fallback behavior in `src/_data/github.js`: returns `[]` on errors/rate limit
 - Passthrough copy for static assets (`src/assets`)
 - Self-hosted third-party assets: the Inter font (`@fontsource-variable/inter`) and the Prism theme are copied from `node_modules`, so visitors make no requests to Google Fonts or a CDN
