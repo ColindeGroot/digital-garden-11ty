@@ -29,6 +29,8 @@ export default function (eleventyConfig) {
     jsTruthy: true,
     dynamicPartials: true,
     strictFilters: false,
+    // escape every {{ }} by default; trusted HTML (rendered markdown) uses | raw
+    outputEscape: "escape",
   });
 
   // markdown-it options for parsing markdown files in the wiki directory
