@@ -259,10 +259,17 @@ section {
   justify-content: space-between;
   flex-wrap: wrap;
   gap: var(--spacing-xs);
+  anchor-name: --navigation;
 
   @media (max-width: 640px) {
     margin: var(--spacing-s);
     flex-wrap: wrap;
+  }
+
+  /* open mobile menu: the dropdown continues the bar, so square the bottom corners */
+  &:has(.navigation__menu:popover-open) {
+    border-end-start-radius: 0;
+    border-end-end-radius: 0;
   }
 }
 
@@ -299,35 +306,54 @@ section {
     transform 0.3s ease,
     opacity 0.2s ease;
   transform-origin: center;
+  .navigation:has(.navigation__menu:popover-open) &:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+  }
 
-  @media (max-width: 640px) {
-    .navigation.navigation--open &:nth-child(1) {
-      transform: translateY(7px) rotate(45deg);
-    }
+  .navigation:has(.navigation__menu:popover-open) &:nth-child(2) {
+    opacity: 0;
+  }
 
-    .navigation.navigation--open &:nth-child(2) {
-      opacity: 0;
-    }
-
-    .navigation.navigation--open &:nth-child(3) {
-      transform: translateY(-7px) rotate(-45deg);
-    }
+  .navigation:has(.navigation__menu:popover-open) &:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
   }
 }
 
+/* the menu is a popover (opened by .navigation__toggle, no JS);
+   on desktop it is always shown as a normal row */
 .navigation__menu {
+  /* undo the browser's default popover styles */
+  position: static;
+  inset: auto;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  overflow: visible;
+
   display: flex;
   gap: var(--spacing-m);
 
   @media (max-width: 640px) {
-    display: none;
-    width: 100%;
+    /* dropdown right under the bar, as wide as the bar */
+    position: fixed;
+    position-anchor: --navigation;
+    top: anchor(bottom);
+    left: anchor(left);
+    width: anchor-size(width);
+    box-sizing: border-box;
+    /* overlap the bar's bottom padding, so the links sit as close as before */
+    margin-top: calc(var(--spacing-xs) - var(--spacing-m));
+
     flex-direction: column;
     gap: 0;
-    padding-bottom: var(--spacing-xs);
+    padding: 0 var(--spacing-m) calc(var(--spacing-xs) + var(--spacing-m));
+    background-color: var(--color-ink);
+    border-radius: 0 0 var(--border-radius-large) var(--border-radius-large);
 
-    .navigation.navigation--open & {
-      display: flex;
+    &:not(:popover-open) {
+      display: none;
     }
   }
 }

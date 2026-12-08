@@ -133,7 +133,7 @@ Every block, element and modifier is written out as its own class (`.navigation_
 ## Other Techniques Used
 
 - Progressive enhancement with `@supports` for experimental CSS features
-- Responsive navigation menu with an accessible toggle (`aria-expanded`)
+- Responsive navigation menu without JavaScript: on mobile the link list is a popover opened by a button (`popovertarget`), positioned under the bar with anchor positioning
 - API fallback behavior in `src/_data/github.js`: returns `[]` on errors/rate limit
 - Passthrough copy for static assets (`src/assets`)
 - Self-hosted third-party assets: the Inter font (`@fontsource-variable/inter`) and the Prism theme are copied from `node_modules`, so visitors make no requests to Google Fonts or a CDN
