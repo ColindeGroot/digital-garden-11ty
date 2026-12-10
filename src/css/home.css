@@ -61,14 +61,21 @@
 }
 
 .gitshowcase__list:has(li) {
+  /* side padding: smaller on mobile, so the card gets more room */
+  --_padding-inline: var(--spacing-s);
+
   display: flex;
-  padding: var(--spacing-l);
+  padding: var(--spacing-l) var(--_padding-inline);
   gap: var(--spacing-xl);
   overflow-x: auto;
   scroll-snap-type: x mandatory;
   /* snap cards inside the padding, so the next card stays out of view */
-  scroll-padding-inline: var(--spacing-l);
+  scroll-padding-inline: var(--_padding-inline);
   position: relative;
+
+  @media (min-width: 640px) {
+    --_padding-inline: var(--spacing-l);
+  }
 
   @media (prefers-reduced-motion: no-preference) {
     scroll-behavior: smooth;
@@ -141,7 +148,7 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  height: 20em;
+  height: 22.5em;
   flex: 0 0 100%;
   padding: var(--spacing-s);
 
